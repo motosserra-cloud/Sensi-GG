@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SENSI GG Premium</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(180deg,#000000,#191970);
+  color:white;
+  text-align:center;
+}
+
+.card{
+  width:90%;
+  max-width:400px;
+  margin:40px auto;
+  padding:20px;
+  background:#111;
+  border-radius:20px;
+  box-shadow:0 0 20px #00ccff;
+}
+
+h1{color:#00ccff;}
+
+button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  margin-top:10px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.btn-green{background:#00cc44;color:white;}
+.btn-red{background:#cc0000;color:white;}
+
+button:hover{
+  opacity:0.85;
+}
+
+input{
+  width:90%;
+  padding:10px;
+  border-radius:8px;
+  border:none;
+  margin-top:15px;
+}
+
+.valor{color:#00ff88;font-weight:bold;}
+
+.resultado{
+  margin-top:20px;
+  background:#1a0000;
+  padding:15px;
+  border-radius:10px;
+}
+
+/* BOTÃO WHATSAPP */
+.whatsapp{
+  position:fixed;
+  right:15px;
+  bottom:20px;
+  background:#25D366;
+  color:white;
+  padding:15px;
+  border-radius:50%;
+  font-size:22px;
+  text-decoration:none;
+  box-shadow:0 0 15px #25D366;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="inicio">
+
+  <h1>🔥 SENSI GG 🔥</h1>
+  <p>Libere o Premium para gerar sua sensibilidade.</p>
+
+  <div>
+    🗓 1 Semana — <span class="valor">R$ 5,99</span><br><br>
+    ♾ Permanente — <span class="valor">R$ 9,99</span>
+  </div>
+
+  <button class="btn-green" onclick="mostrarPix()">
+    💎 PAGAR COM PIX
+  </button>
+
+  <div id="pixArea" style="display:none; margin-top:15px;">
+
+    <b>🔑 Chave Pix:</b>
+
+    <div id="chavePix"
+         style="background:#000; padding:10px; border-radius:8px; margin-top:8px; color:#00ff88; word-break:break-all;">
+      f59470ba-8d7f-4900-91d1-d69591e24d93
+    </div>
+
+    <button class="btn-green" onclick="copiarPix()">
+      📋 COPIAR CHAVE PIX
+    </button>
+
+    <p style="margin-top:10px;">
+      Após o pagamento, envie o comprovante no WhatsApp.
+    </p>
+
+  </div>
+
+  <input type="password" id="senha" placeholder="Digite a senha Premium">
+  <button class="btn-red" onclick="verificarSenha()">Entrar</button>
+
+</div>
+
+<div class="card" id="app" style="display:none;">
+  <h1>Premium Liberado 🔓</h1>
+  <div class="resultado" id="resultado"></div>
+  <button class="btn-green" onclick="gerarSensi()">GERAR NOVA SENSI</button>
+</div>
+
+<!-- BOTÃO WHATSAPP -->
+<a class="whatsapp"
+href="https://wa.me/5519989660565?text=Olá,%20já%20fiz%20o%20pagamento%20do%20SENSI%20GG%20Premium.%20Segue%20o%20comprovante."
+target="_blank">
+💬
+</a>
+
+<script>
+
+function mostrarPix(){
+  document.getElementById("pixArea").style.display="block";
+}
+
+function copiarPix(){
+  const chave = document.getElementById("chavePix").innerText;
+  navigator.clipboard.writeText(chave);
+  alert("✅ Chave Pix copiada com sucesso!");
+}
+
+function verificarSenha(){
+  let senhaDigitada=document.getElementById("senha").value;
+
+  if(senhaDigitada==="GGSENSIVIP01"){
+    document.getElementById("inicio").style.display="none";
+    document.getElementById("app").style.display="block";
+    gerarSensi();
+  }else{
+    alert("Senha incorreta!");
+  }
+}
+
+function random(min,max){
+  return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+function gerarSensi(){
+  var geral=random(100,200);
+  var red=random(100,200);
+  var mira2=random(100,200);
+  var mira4=random(100,200);
+  var awm=random(100,200);
+  var dpi=random(400,800);
+  var botao=random(35,60);
+
+  document.getElementById("resultado").innerHTML=`
+  🔥 Geral: ${geral}<br><br>
+  🔴 Red Dot: ${red}<br><br>
+  🎯 Mira 2x: ${mira2}<br><br>
+  🎯 Mira 4x: ${mira4}<br><br>
+  🎯 AWM/Sniper: ${awm}<br><br>
+  ⚙ DPI: ${dpi}<br><br>
+  🔘 Botão de Atirar: ${botao}
+  `;
+}
+
+</script>
+
+</body>
+  </html>
